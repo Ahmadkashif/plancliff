@@ -1,0 +1,3271 @@
+{
+ "target_rows": 2000000,
+ "limit_ms": 200.0,
+ "biggest_slice": 128000,
+ "seconds": 37.4,
+ "queries": 16,
+ "finished_at_target": 12,
+ "typical_times_off": {
+  "plancliff": 1.13,
+  "in proportion to rows": 1.28,
+  "power law on timings": 1.11,
+  "same as now": 14.87
+ },
+ "worst_times_off": {
+  "plancliff": 4.5,
+  "in proportion to rows": 24.1,
+  "power law on timings": 1.9,
+  "same as now": 23.5
+ },
+ "within_2x": {
+  "plancliff": 11,
+  "in proportion to rows": 9,
+  "power law on timings": 12,
+  "same as now": 3
+ },
+ "right_verdict": {
+  "plancliff": 16,
+  "in proportion to rows": 15,
+  "power law on timings": 15,
+  "same as now": 9
+ },
+ "real_inside_range": 11,
+ "cliffs_beyond_slices": [
+  {
+   "query": "newest call at each agency",
+   "forecast": 511400,
+   "real": 476739
+  },
+  {
+   "query": "ten longest waits",
+   "forecast": 743931,
+   "real": 777130
+  },
+  {
+   "query": "first call of the day in each borough",
+   "forecast": 282663,
+   "real": 244120
+  },
+  {
+   "query": "different complaints per zip",
+   "forecast": 346084,
+   "real": 341854
+  },
+  {
+   "query": "running total by day",
+   "forecast": 699627,
+   "real": 666741
+  },
+  {
+   "query": "every call sorted by place",
+   "forecast": 251064,
+   "real": 226216
+  },
+  {
+   "query": "descriptors used by only one agency",
+   "forecast": 439665,
+   "real": 428633
+  }
+ ],
+ "rows": [
+  {
+   "query": "newest call at each agency",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 782.17,
+   "range_ms": [
+    545.56,
+    1436.15
+   ],
+   "real_ms": 821.125,
+   "real_over_ms": null,
+   "forecast_cliff": 511400,
+   "forecast_cliff_range": [
+    278523,
+    732771
+   ],
+   "real_cliff": 476739,
+   "slices": [
+    [
+     1000,
+     0.185,
+     10000,
+     true
+    ],
+    [
+     2000,
+     0.353,
+     20200,
+     true
+    ],
+    [
+     4000,
+     0.701,
+     40200,
+     true
+    ],
+    [
+     8000,
+     1.681,
+     80200,
+     true
+    ],
+    [
+     16000,
+     4.335,
+     160400,
+     true
+    ],
+    [
+     32000,
+     10.937,
+     320600,
+     true
+    ],
+    [
+     64000,
+     24.991,
+     640800,
+     true
+    ],
+    [
+     128000,
+     57.349,
+     1281400,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     103.631,
+     true
+    ],
+    [
+     512000,
+     215.674,
+     true
+    ],
+    [
+     1000000,
+     378.669,
+     true
+    ],
+    [
+     2000000,
+     821.125,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     50.059
+    ],
+    [
+     143533,
+     56.134
+    ],
+    [
+     160951,
+     62.945
+    ],
+    [
+     180483,
+     70.584
+    ],
+    [
+     202386,
+     79.15
+    ],
+    [
+     226946,
+     88.755
+    ],
+    [
+     254487,
+     99.526
+    ],
+    [
+     285369,
+     111.603
+    ],
+    [
+     320000,
+     125.147
+    ],
+    [
+     358833,
+     140.334
+    ],
+    [
+     402379,
+     157.364
+    ],
+    [
+     451209,
+     176.46
+    ],
+    [
+     505964,
+     197.874
+    ],
+    [
+     567365,
+     221.887
+    ],
+    [
+     636217,
+     248.814
+    ],
+    [
+     713424,
+     279.008
+    ],
+    [
+     800000,
+     312.866
+    ],
+    [
+     897083,
+     350.834
+    ],
+    [
+     1005947,
+     393.409
+    ],
+    [
+     1128022,
+     441.15
+    ],
+    [
+     1264911,
+     494.685
+    ],
+    [
+     1418412,
+     554.716
+    ],
+    [
+     1590541,
+     622.033
+    ],
+    [
+     1783559,
+     697.519
+    ],
+    [
+     2000000,
+     782.165
+    ]
+   ],
+   "plan": [
+    "SCAN calls USING INDEX calls_agency_status"
+   ],
+   "sql": "SELECT agency, max(created_date) FROM calls GROUP BY agency",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.05,
+    "in proportion to rows": 1.09,
+    "power law on timings": 1.9,
+    "same as now": 14.32
+   }
+  },
+  {
+   "query": "share still open",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 88.94,
+   "range_ms": [
+    67.54,
+    156.72
+   ],
+   "real_ms": 93.334,
+   "real_over_ms": null,
+   "forecast_cliff": null,
+   "forecast_cliff_range": [
+    2552207,
+    5922449
+   ],
+   "real_cliff": null,
+   "slices": [
+    [
+     1000,
+     0.045,
+     6000,
+     true
+    ],
+    [
+     2000,
+     0.084,
+     12000,
+     true
+    ],
+    [
+     4000,
+     0.167,
+     23800,
+     true
+    ],
+    [
+     8000,
+     0.325,
+     47800,
+     true
+    ],
+    [
+     16000,
+     0.651,
+     95400,
+     true
+    ],
+    [
+     32000,
+     1.353,
+     191400,
+     true
+    ],
+    [
+     64000,
+     2.85,
+     382800,
+     true
+    ],
+    [
+     128000,
+     6.266,
+     765800,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     12.342,
+     true
+    ],
+    [
+     512000,
+     32.465,
+     true
+    ],
+    [
+     1000000,
+     50.894,
+     true
+    ],
+    [
+     2000000,
+     93.334,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     5.692
+    ],
+    [
+     143533,
+     6.383
+    ],
+    [
+     160951,
+     7.157
+    ],
+    [
+     180483,
+     8.026
+    ],
+    [
+     202386,
+     9.0
+    ],
+    [
+     226946,
+     10.092
+    ],
+    [
+     254487,
+     11.317
+    ],
+    [
+     285369,
+     12.69
+    ],
+    [
+     320000,
+     14.23
+    ],
+    [
+     358833,
+     15.957
+    ],
+    [
+     402379,
+     17.893
+    ],
+    [
+     451209,
+     20.064
+    ],
+    [
+     505964,
+     22.499
+    ],
+    [
+     567365,
+     25.229
+    ],
+    [
+     636217,
+     28.291
+    ],
+    [
+     713424,
+     31.724
+    ],
+    [
+     800000,
+     35.574
+    ],
+    [
+     897083,
+     39.891
+    ],
+    [
+     1005947,
+     44.732
+    ],
+    [
+     1128022,
+     50.16
+    ],
+    [
+     1264911,
+     56.248
+    ],
+    [
+     1418412,
+     63.073
+    ],
+    [
+     1590541,
+     70.727
+    ],
+    [
+     1783559,
+     79.31
+    ],
+    [
+     2000000,
+     88.935
+    ]
+   ],
+   "plan": [
+    "SCAN calls USING COVERING INDEX calls_agency_status"
+   ],
+   "sql": "SELECT avg(status <> 'Closed') FROM calls",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.05,
+    "in proportion to rows": 1.05,
+    "power law on timings": 1.01,
+    "same as now": 14.9
+   }
+  },
+  {
+   "query": "calls on one street grid square",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 195.71,
+   "range_ms": [
+    148.98,
+    414.47
+   ],
+   "real_ms": 193.428,
+   "real_over_ms": null,
+   "forecast_cliff": null,
+   "forecast_cliff_range": [
+    964248,
+    2684946
+   ],
+   "real_cliff": null,
+   "slices": [
+    [
+     1000,
+     0.078,
+     4800,
+     true
+    ],
+    [
+     2000,
+     0.115,
+     9400,
+     true
+    ],
+    [
+     4000,
+     0.234,
+     18800,
+     true
+    ],
+    [
+     8000,
+     0.499,
+     37600,
+     true
+    ],
+    [
+     16000,
+     1.794,
+     75400,
+     true
+    ],
+    [
+     32000,
+     3.001,
+     152200,
+     true
+    ],
+    [
+     64000,
+     6.296,
+     303800,
+     true
+    ],
+    [
+     128000,
+     16.633,
+     607800,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     26.989,
+     true
+    ],
+    [
+     512000,
+     58.588,
+     true
+    ],
+    [
+     1000000,
+     108.098,
+     true
+    ],
+    [
+     2000000,
+     193.428,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     12.526
+    ],
+    [
+     143533,
+     14.046
+    ],
+    [
+     160951,
+     15.751
+    ],
+    [
+     180483,
+     17.662
+    ],
+    [
+     202386,
+     19.805
+    ],
+    [
+     226946,
+     22.208
+    ],
+    [
+     254487,
+     24.903
+    ],
+    [
+     285369,
+     27.925
+    ],
+    [
+     320000,
+     31.314
+    ],
+    [
+     358833,
+     35.114
+    ],
+    [
+     402379,
+     39.375
+    ],
+    [
+     451209,
+     44.154
+    ],
+    [
+     505964,
+     49.512
+    ],
+    [
+     567365,
+     55.52
+    ],
+    [
+     636217,
+     62.257
+    ],
+    [
+     713424,
+     69.812
+    ],
+    [
+     800000,
+     78.284
+    ],
+    [
+     897083,
+     87.784
+    ],
+    [
+     1005947,
+     98.437
+    ],
+    [
+     1128022,
+     110.382
+    ],
+    [
+     1264911,
+     123.777
+    ],
+    [
+     1418412,
+     138.798
+    ],
+    [
+     1590541,
+     155.642
+    ],
+    [
+     1783559,
+     174.529
+    ],
+    [
+     2000000,
+     195.709
+    ]
+   ],
+   "plan": [
+    "SCAN calls"
+   ],
+   "sql": "SELECT count(*) FROM calls WHERE latitude BETWEEN 40.70 AND 40.71 AND longitude BETWEEN -73.95 AND -73.94",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.01,
+    "in proportion to rows": 1.34,
+    "power law on timings": 1.78,
+    "same as now": 11.63
+   }
+  },
+  {
+   "query": "ten longest waits",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 537.67,
+   "range_ms": [
+    396.18,
+    908.25
+   ],
+   "real_ms": 510.37,
+   "real_over_ms": null,
+   "forecast_cliff": 743931,
+   "forecast_cliff_range": [
+    440389,
+    1008609
+   ],
+   "real_cliff": 777130,
+   "slices": [
+    [
+     1000,
+     0.226,
+     12200,
+     true
+    ],
+    [
+     2000,
+     0.419,
+     24200,
+     true
+    ],
+    [
+     4000,
+     0.841,
+     48000,
+     true
+    ],
+    [
+     8000,
+     1.769,
+     95800,
+     true
+    ],
+    [
+     16000,
+     4.122,
+     191400,
+     true
+    ],
+    [
+     32000,
+     7.973,
+     382400,
+     true
+    ],
+    [
+     64000,
+     18.16,
+     763800,
+     true
+    ],
+    [
+     128000,
+     34.375,
+     1526400,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     67.449,
+     true
+    ],
+    [
+     512000,
+     131.224,
+     true
+    ],
+    [
+     1000000,
+     258.0,
+     true
+    ],
+    [
+     2000000,
+     510.37,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     34.417
+    ],
+    [
+     143533,
+     38.593
+    ],
+    [
+     160951,
+     43.275
+    ],
+    [
+     180483,
+     48.526
+    ],
+    [
+     202386,
+     54.414
+    ],
+    [
+     226946,
+     61.017
+    ],
+    [
+     254487,
+     68.421
+    ],
+    [
+     285369,
+     76.723
+    ],
+    [
+     320000,
+     86.033
+    ],
+    [
+     358833,
+     96.473
+    ],
+    [
+     402379,
+     108.179
+    ],
+    [
+     451209,
+     121.306
+    ],
+    [
+     505964,
+     136.026
+    ],
+    [
+     567365,
+     152.533
+    ],
+    [
+     636217,
+     171.043
+    ],
+    [
+     713424,
+     191.799
+    ],
+    [
+     800000,
+     215.073
+    ],
+    [
+     897083,
+     241.172
+    ],
+    [
+     1005947,
+     270.439
+    ],
+    [
+     1128022,
+     303.256
+    ],
+    [
+     1264911,
+     340.057
+    ],
+    [
+     1418412,
+     381.323
+    ],
+    [
+     1590541,
+     427.597
+    ],
+    [
+     1783559,
+     479.487
+    ],
+    [
+     2000000,
+     537.674
+    ]
+   ],
+   "plan": [
+    "SCAN calls",
+    "USE TEMP B-TREE FOR ORDER BY"
+   ],
+   "sql": "SELECT unique_key, julianday(closed_date) - julianday(created_date) AS days FROM calls WHERE closed_date <> '' ORDER BY days DESC LIMIT 10",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.05,
+    "in proportion to rows": 1.05,
+    "power law on timings": 1.27,
+    "same as now": 14.85
+   }
+  },
+  {
+   "query": "first call of the day in each borough",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 1635.71,
+   "range_ms": [
+    1130.44,
+    2773.11
+   ],
+   "real_ms": 2114.175,
+   "real_over_ms": null,
+   "forecast_cliff": 282663,
+   "forecast_cliff_range": [
+    173499,
+    398139
+   ],
+   "real_cliff": 244120,
+   "slices": [
+    [
+     1000,
+     0.368,
+     18000,
+     true
+    ],
+    [
+     2000,
+     0.756,
+     36000,
+     true
+    ],
+    [
+     4000,
+     1.502,
+     72000,
+     true
+    ],
+    [
+     8000,
+     3.684,
+     144200,
+     true
+    ],
+    [
+     16000,
+     8.521,
+     288400,
+     true
+    ],
+    [
+     32000,
+     18.335,
+     576800,
+     true
+    ],
+    [
+     64000,
+     42.447,
+     1153600,
+     true
+    ],
+    [
+     128000,
+     89.893,
+     2307400,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     212.125,
+     true
+    ],
+    [
+     512000,
+     402.217,
+     true
+    ],
+    [
+     1000000,
+     891.355,
+     true
+    ],
+    [
+     2000000,
+     2114.175,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     84.851
+    ],
+    [
+     143533,
+     96.075
+    ],
+    [
+     160951,
+     108.773
+    ],
+    [
+     180483,
+     123.138
+    ],
+    [
+     202386,
+     139.388
+    ],
+    [
+     226946,
+     157.769
+    ],
+    [
+     254487,
+     178.558
+    ],
+    [
+     285369,
+     202.068
+    ],
+    [
+     320000,
+     228.656
+    ],
+    [
+     358833,
+     258.721
+    ],
+    [
+     402379,
+     292.716
+    ],
+    [
+     451209,
+     331.151
+    ],
+    [
+     505964,
+     374.604
+    ],
+    [
+     567365,
+     423.727
+    ],
+    [
+     636217,
+     479.256
+    ],
+    [
+     713424,
+     542.021
+    ],
+    [
+     800000,
+     612.962
+    ],
+    [
+     897083,
+     693.139
+    ],
+    [
+     1005947,
+     783.749
+    ],
+    [
+     1128022,
+     886.142
+    ],
+    [
+     1264911,
+     1001.845
+    ],
+    [
+     1418412,
+     1132.58
+    ],
+    [
+     1590541,
+     1280.291
+    ],
+    [
+     1783559,
+     1447.175
+    ],
+    [
+     2000000,
+     1635.707
+    ]
+   ],
+   "plan": [
+    "SCAN calls",
+    "USE TEMP B-TREE FOR GROUP BY"
+   ],
+   "sql": "SELECT borough, substr(created_date, 1, 10) AS day, min(created_date) FROM calls GROUP BY borough, day",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.29,
+    "in proportion to rows": 1.51,
+    "power law on timings": 1.01,
+    "same as now": 23.52
+   }
+  },
+  {
+   "query": "latest noise calls",
+   "growth": "stays flat",
+   "sure": false,
+   "notes": [
+    "levels off from 16,000 rows",
+    "the growth does not follow a simple curve",
+    "the two ways of fitting disagree"
+   ],
+   "forecast_ms": 0.12,
+   "range_ms": [
+    0.1,
+    0.82
+   ],
+   "real_ms": 0.549,
+   "real_over_ms": null,
+   "forecast_cliff": null,
+   "forecast_cliff_range": [
+    null,
+    null
+   ],
+   "real_cliff": null,
+   "slices": [
+    [
+     1000,
+     0.064,
+     1000,
+     true
+    ],
+    [
+     2000,
+     0.176,
+     3600,
+     true
+    ],
+    [
+     4000,
+     0.157,
+     2800,
+     true
+    ],
+    [
+     8000,
+     0.579,
+     11800,
+     true
+    ],
+    [
+     16000,
+     0.642,
+     11600,
+     true
+    ],
+    [
+     32000,
+     0.497,
+     9200,
+     true
+    ],
+    [
+     64000,
+     0.112,
+     1600,
+     true
+    ],
+    [
+     128000,
+     0.509,
+     9200,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     0.556,
+     true
+    ],
+    [
+     512000,
+     0.307,
+     true
+    ],
+    [
+     1000000,
+     0.136,
+     true
+    ],
+    [
+     2000000,
+     0.549,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     0.122
+    ],
+    [
+     143533,
+     0.122
+    ],
+    [
+     160951,
+     0.122
+    ],
+    [
+     180483,
+     0.122
+    ],
+    [
+     202386,
+     0.122
+    ],
+    [
+     226946,
+     0.122
+    ],
+    [
+     254487,
+     0.122
+    ],
+    [
+     285369,
+     0.122
+    ],
+    [
+     320000,
+     0.122
+    ],
+    [
+     358833,
+     0.122
+    ],
+    [
+     402379,
+     0.122
+    ],
+    [
+     451209,
+     0.122
+    ],
+    [
+     505964,
+     0.122
+    ],
+    [
+     567365,
+     0.122
+    ],
+    [
+     636217,
+     0.122
+    ],
+    [
+     713424,
+     0.122
+    ],
+    [
+     800000,
+     0.122
+    ],
+    [
+     897083,
+     0.122
+    ],
+    [
+     1005947,
+     0.122
+    ],
+    [
+     1128022,
+     0.122
+    ],
+    [
+     1264911,
+     0.122
+    ],
+    [
+     1418412,
+     0.122
+    ],
+    [
+     1590541,
+     0.122
+    ],
+    [
+     1783559,
+     0.122
+    ],
+    [
+     2000000,
+     0.122
+    ]
+   ],
+   "plan": [
+    "SCAN calls USING INDEX calls_created"
+   ],
+   "sql": "SELECT unique_key, descriptor FROM calls WHERE complaint_type LIKE 'Noise%' ORDER BY created_date DESC LIMIT 100",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 4.5,
+    "in proportion to rows": 14.5,
+    "power law on timings": 1.91,
+    "same as now": 1.08
+   }
+  },
+  {
+   "query": "calls by key range",
+   "growth": "stays flat",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 0.02,
+   "range_ms": [
+    0.01,
+    0.02
+   ],
+   "real_ms": 0.006,
+   "real_over_ms": null,
+   "forecast_cliff": null,
+   "forecast_cliff_range": [
+    null,
+    null
+   ],
+   "real_cliff": null,
+   "slices": [
+    [
+     1000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     2000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     4000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     8000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     16000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     32000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     64000,
+     0.015,
+     1400,
+     true
+    ],
+    [
+     128000,
+     0.015,
+     1400,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     0.015,
+     true
+    ],
+    [
+     512000,
+     0.015,
+     true
+    ],
+    [
+     1000000,
+     0.006,
+     true
+    ],
+    [
+     2000000,
+     0.006,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     0.015
+    ],
+    [
+     143533,
+     0.015
+    ],
+    [
+     160951,
+     0.015
+    ],
+    [
+     180483,
+     0.015
+    ],
+    [
+     202386,
+     0.015
+    ],
+    [
+     226946,
+     0.015
+    ],
+    [
+     254487,
+     0.015
+    ],
+    [
+     285369,
+     0.015
+    ],
+    [
+     320000,
+     0.015
+    ],
+    [
+     358833,
+     0.015
+    ],
+    [
+     402379,
+     0.015
+    ],
+    [
+     451209,
+     0.015
+    ],
+    [
+     505964,
+     0.015
+    ],
+    [
+     567365,
+     0.015
+    ],
+    [
+     636217,
+     0.015
+    ],
+    [
+     713424,
+     0.015
+    ],
+    [
+     800000,
+     0.015
+    ],
+    [
+     897083,
+     0.015
+    ],
+    [
+     1005947,
+     0.015
+    ],
+    [
+     1128022,
+     0.015
+    ],
+    [
+     1264911,
+     0.015
+    ],
+    [
+     1418412,
+     0.015
+    ],
+    [
+     1590541,
+     0.015
+    ],
+    [
+     1783559,
+     0.015
+    ],
+    [
+     2000000,
+     0.015
+    ]
+   ],
+   "plan": [
+    "SEARCH calls USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+    "SCALAR SUBQUERY 1",
+    "SEARCH calls",
+    "SCALAR SUBQUERY 2",
+    "SEARCH calls"
+   ],
+   "sql": "SELECT count(*) FROM calls WHERE unique_key BETWEEN (SELECT min(unique_key) FROM calls) AND (SELECT min(unique_key) + 5000 FROM calls)",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.53,
+    "in proportion to rows": 24.11,
+    "power law on timings": 1.56,
+    "same as now": 1.54
+   }
+  },
+  {
+   "query": "agencies working one lot",
+   "growth": "stays flat",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 0.01,
+   "range_ms": [
+    0.01,
+    0.01
+   ],
+   "real_ms": 0.01,
+   "real_over_ms": null,
+   "forecast_cliff": null,
+   "forecast_cliff_range": [
+    null,
+    null
+   ],
+   "real_cliff": null,
+   "slices": [
+    [
+     1000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     2000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     4000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     8000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     16000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     32000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     64000,
+     0.007,
+     0,
+     true
+    ],
+    [
+     128000,
+     0.007,
+     0,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     0.008,
+     true
+    ],
+    [
+     512000,
+     0.009,
+     true
+    ],
+    [
+     1000000,
+     0.009,
+     true
+    ],
+    [
+     2000000,
+     0.01,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     0.007
+    ],
+    [
+     143533,
+     0.007
+    ],
+    [
+     160951,
+     0.007
+    ],
+    [
+     180483,
+     0.007
+    ],
+    [
+     202386,
+     0.007
+    ],
+    [
+     226946,
+     0.007
+    ],
+    [
+     254487,
+     0.007
+    ],
+    [
+     285369,
+     0.007
+    ],
+    [
+     320000,
+     0.007
+    ],
+    [
+     358833,
+     0.007
+    ],
+    [
+     402379,
+     0.007
+    ],
+    [
+     451209,
+     0.007
+    ],
+    [
+     505964,
+     0.007
+    ],
+    [
+     567365,
+     0.007
+    ],
+    [
+     636217,
+     0.007
+    ],
+    [
+     713424,
+     0.007
+    ],
+    [
+     800000,
+     0.007
+    ],
+    [
+     897083,
+     0.007
+    ],
+    [
+     1005947,
+     0.007
+    ],
+    [
+     1128022,
+     0.007
+    ],
+    [
+     1264911,
+     0.007
+    ],
+    [
+     1418412,
+     0.007
+    ],
+    [
+     1590541,
+     0.007
+    ],
+    [
+     1783559,
+     0.007
+    ],
+    [
+     2000000,
+     0.007
+    ]
+   ],
+   "plan": [
+    "SEARCH calls USING INDEX calls_bbl (bbl=?)",
+    "SCALAR SUBQUERY 1",
+    "SCAN calls USING INDEX calls_created",
+    "USE TEMP B-TREE FOR GROUP BY"
+   ],
+   "sql": "SELECT agency, count(*) FROM calls WHERE bbl = (SELECT bbl FROM calls WHERE bbl <> '' ORDER BY created_date LIMIT 1) GROUP BY agency",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.0,
+    "in proportion to rows": 11.34,
+    "power law on timings": 1.0,
+    "same as now": 1.0
+   }
+  },
+  {
+   "query": "different complaints per zip",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 1314.05,
+   "range_ms": [
+    933.77,
+    2456.36
+   ],
+   "real_ms": 1552.068,
+   "real_over_ms": null,
+   "forecast_cliff": 346084,
+   "forecast_cliff_range": [
+    193856,
+    463079
+   ],
+   "real_cliff": 341854,
+   "slices": [
+    [
+     1000,
+     0.388,
+     17600,
+     true
+    ],
+    [
+     2000,
+     0.755,
+     33000,
+     true
+    ],
+    [
+     4000,
+     1.418,
+     63200,
+     true
+    ],
+    [
+     8000,
+     3.585,
+     122800,
+     true
+    ],
+    [
+     16000,
+     6.594,
+     240200,
+     true
+    ],
+    [
+     32000,
+     16.401,
+     469200,
+     true
+    ],
+    [
+     64000,
+     33.623,
+     924000,
+     true
+    ],
+    [
+     128000,
+     77.673,
+     1827000,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     155.414,
+     true
+    ],
+    [
+     512000,
+     284.464,
+     true
+    ],
+    [
+     1000000,
+     673.841,
+     true
+    ],
+    [
+     2000000,
+     1552.068,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     68.277
+    ],
+    [
+     143533,
+     77.293
+    ],
+    [
+     160951,
+     87.494
+    ],
+    [
+     180483,
+     99.034
+    ],
+    [
+     202386,
+     112.089
+    ],
+    [
+     226946,
+     126.854
+    ],
+    [
+     254487,
+     143.555
+    ],
+    [
+     285369,
+     162.441
+    ],
+    [
+     320000,
+     183.799
+    ],
+    [
+     358833,
+     207.951
+    ],
+    [
+     402379,
+     235.259
+    ],
+    [
+     451209,
+     266.134
+    ],
+    [
+     505964,
+     301.039
+    ],
+    [
+     567365,
+     340.499
+    ],
+    [
+     636217,
+     385.104
+    ],
+    [
+     713424,
+     435.522
+    ],
+    [
+     800000,
+     492.508
+    ],
+    [
+     897083,
+     556.912
+    ],
+    [
+     1005947,
+     629.697
+    ],
+    [
+     1128022,
+     711.947
+    ],
+    [
+     1264911,
+     804.888
+    ],
+    [
+     1418412,
+     909.904
+    ],
+    [
+     1590541,
+     1028.557
+    ],
+    [
+     1783559,
+     1162.609
+    ],
+    [
+     2000000,
+     1314.052
+    ]
+   ],
+   "plan": [
+    "SCAN calls",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "USE TEMP B-TREE FOR count(DISTINCT)"
+   ],
+   "sql": "SELECT incident_zip, count(DISTINCT complaint_type) FROM calls GROUP BY incident_zip",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.18,
+    "in proportion to rows": 1.28,
+    "power law on timings": 1.04,
+    "same as now": 19.98
+   }
+  },
+  {
+   "query": "running total by day",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 616.35,
+   "range_ms": [
+    354.83,
+    1246.73
+   ],
+   "real_ms": 726.057,
+   "real_over_ms": null,
+   "forecast_cliff": 699627,
+   "forecast_cliff_range": [
+    363654,
+    1170528
+   ],
+   "real_cliff": 666741,
+   "slices": [
+    [
+     1000,
+     0.169,
+     14000,
+     true
+    ],
+    [
+     2000,
+     0.333,
+     28000,
+     true
+    ],
+    [
+     4000,
+     0.67,
+     56000,
+     true
+    ],
+    [
+     8000,
+     1.392,
+     112000,
+     true
+    ],
+    [
+     16000,
+     2.767,
+     224200,
+     true
+    ],
+    [
+     32000,
+     5.753,
+     448200,
+     true
+    ],
+    [
+     64000,
+     15.992,
+     896600,
+     true
+    ],
+    [
+     128000,
+     40.403,
+     1793200,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     77.192,
+     true
+    ],
+    [
+     512000,
+     142.056,
+     true
+    ],
+    [
+     1000000,
+     338.129,
+     true
+    ],
+    [
+     2000000,
+     726.057,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     31.973
+    ],
+    [
+     143533,
+     36.202
+    ],
+    [
+     160951,
+     40.987
+    ],
+    [
+     180483,
+     46.4
+    ],
+    [
+     202386,
+     52.523
+    ],
+    [
+     226946,
+     59.449
+    ],
+    [
+     254487,
+     67.283
+    ],
+    [
+     285369,
+     76.142
+    ],
+    [
+     320000,
+     86.16
+    ],
+    [
+     358833,
+     97.489
+    ],
+    [
+     402379,
+     110.299
+    ],
+    [
+     451209,
+     124.782
+    ],
+    [
+     505964,
+     141.155
+    ],
+    [
+     567365,
+     159.665
+    ],
+    [
+     636217,
+     180.589
+    ],
+    [
+     713424,
+     204.24
+    ],
+    [
+     800000,
+     230.971
+    ],
+    [
+     897083,
+     261.183
+    ],
+    [
+     1005947,
+     295.326
+    ],
+    [
+     1128022,
+     333.909
+    ],
+    [
+     1264911,
+     377.507
+    ],
+    [
+     1418412,
+     426.77
+    ],
+    [
+     1590541,
+     482.429
+    ],
+    [
+     1783559,
+     545.313
+    ],
+    [
+     2000000,
+     616.354
+    ]
+   ],
+   "plan": [
+    "CO-ROUTINE (subquery-3)",
+    "CO-ROUTINE (subquery-1)",
+    "SCAN calls USING COVERING INDEX calls_created",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "SCAN (subquery-1)",
+    "USE TEMP B-TREE FOR ORDER BY",
+    "SCAN (subquery-3)"
+   ],
+   "sql": "SELECT day, sum(n) OVER (ORDER BY day) FROM (SELECT substr(created_date, 1, 10) AS day, count(*) AS n FROM calls GROUP BY day)",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.18,
+    "in proportion to rows": 1.15,
+    "power law on timings": 1.04,
+    "same as now": 17.97
+   }
+  },
+  {
+   "query": "every call sorted by place",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 1859.13,
+   "range_ms": [
+    1300.97,
+    3467.14
+   ],
+   "real_ms": 2041.771,
+   "real_over_ms": null,
+   "forecast_cliff": 251064,
+   "forecast_cliff_range": [
+    141162,
+    349482
+   ],
+   "real_cliff": 226216,
+   "slices": [
+    [
+     1000,
+     0.459,
+     12000,
+     true
+    ],
+    [
+     2000,
+     0.967,
+     24000,
+     true
+    ],
+    [
+     4000,
+     2.038,
+     48000,
+     true
+    ],
+    [
+     8000,
+     4.291,
+     96000,
+     true
+    ],
+    [
+     16000,
+     10.26,
+     192000,
+     true
+    ],
+    [
+     32000,
+     21.09,
+     384000,
+     true
+    ],
+    [
+     64000,
+     48.221,
+     768000,
+     true
+    ],
+    [
+     128000,
+     112.41,
+     1536000,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     226.662,
+     true
+    ],
+    [
+     512000,
+     426.343,
+     true
+    ],
+    [
+     1000000,
+     900.194,
+     true
+    ],
+    [
+     2000000,
+     2041.771,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     96.441
+    ],
+    [
+     143533,
+     109.198
+    ],
+    [
+     160951,
+     123.63
+    ],
+    [
+     180483,
+     139.958
+    ],
+    [
+     202386,
+     158.428
+    ],
+    [
+     226946,
+     179.319
+    ],
+    [
+     254487,
+     202.948
+    ],
+    [
+     285369,
+     229.669
+    ],
+    [
+     320000,
+     259.889
+    ],
+    [
+     358833,
+     294.061
+    ],
+    [
+     402379,
+     332.699
+    ],
+    [
+     451209,
+     376.385
+    ],
+    [
+     505964,
+     425.772
+    ],
+    [
+     567365,
+     481.605
+    ],
+    [
+     636217,
+     544.719
+    ],
+    [
+     713424,
+     616.058
+    ],
+    [
+     800000,
+     696.689
+    ],
+    [
+     897083,
+     787.818
+    ],
+    [
+     1005947,
+     890.804
+    ],
+    [
+     1128022,
+     1007.184
+    ],
+    [
+     1264911,
+     1138.691
+    ],
+    [
+     1418412,
+     1287.283
+    ],
+    [
+     1590541,
+     1455.171
+    ],
+    [
+     1783559,
+     1644.85
+    ],
+    [
+     2000000,
+     1859.135
+    ]
+   ],
+   "plan": [
+    "SCAN calls",
+    "USE TEMP B-TREE FOR ORDER BY"
+   ],
+   "sql": "SELECT unique_key FROM calls ORDER BY latitude, longitude",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.1,
+    "in proportion to rows": 1.16,
+    "power law on timings": 1.17,
+    "same as now": 18.16
+   }
+  },
+  {
+   "query": "earlier calls at the same spot, latest 50",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [
+    "SQLite changed its plan at 2,000 rows",
+    "stopped at 64,000 rows after 1.5 s",
+    "already over the limit in the small sizes"
+   ],
+   "forecast_ms": 43649.34,
+   "range_ms": [
+    26294.04,
+    88132.02
+   ],
+   "real_ms": null,
+   "real_over_ms": 40000.0,
+   "forecast_cliff": 16000,
+   "forecast_cliff_range": [
+    16000,
+    16000
+   ],
+   "real_cliff": 10207,
+   "slices": [
+    [
+     1000,
+     0.572,
+     14000,
+     true
+    ],
+    [
+     2000,
+     24.071,
+     792800,
+     true
+    ],
+    [
+     4000,
+     53.32,
+     1592800,
+     true
+    ],
+    [
+     8000,
+     131.337,
+     3183800,
+     true
+    ],
+    [
+     16000,
+     434.483,
+     6393000,
+     true
+    ],
+    [
+     32000,
+     700.861,
+     12793200,
+     true
+    ],
+    [
+     64000,
+     1500.0,
+     24441800,
+     false
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     7558.831,
+     true
+    ],
+    [
+     512000,
+     13066.658,
+     true
+    ],
+    [
+     1000000,
+     23281.856,
+     true
+    ],
+    [
+     2000000,
+     40000.0,
+     false
+    ]
+   ],
+   "curve": [
+    [
+     32000,
+     698.389
+    ],
+    [
+     38017,
+     829.709
+    ],
+    [
+     45165,
+     985.711
+    ],
+    [
+     53658,
+     1171.068
+    ],
+    [
+     63748,
+     1391.279
+    ],
+    [
+     75734,
+     1652.87
+    ],
+    [
+     89975,
+     1963.675
+    ],
+    [
+     106893,
+     2332.905
+    ],
+    [
+     126992,
+     2771.559
+    ],
+    [
+     150871,
+     3292.71
+    ],
+    [
+     179239,
+     3911.832
+    ],
+    [
+     212942,
+     4647.389
+    ],
+    [
+     252982,
+     5521.249
+    ],
+    [
+     300551,
+     6559.427
+    ],
+    [
+     357064,
+     7792.804
+    ],
+    [
+     424204,
+     9258.113
+    ],
+    [
+     503968,
+     10998.936
+    ],
+    [
+     598731,
+     13067.107
+    ],
+    [
+     711312,
+     15524.151
+    ],
+    [
+     845062,
+     18443.2
+    ],
+    [
+     1003961,
+     21911.119
+    ],
+    [
+     1192738,
+     26031.115
+    ],
+    [
+     1417011,
+     30925.799
+    ],
+    [
+     1683456,
+     36740.874
+    ],
+    [
+     2000000,
+     43649.342
+    ]
+   ],
+   "plan": [
+    "CO-ROUTINE a",
+    "SCAN calls USING INDEX calls_created",
+    "SCAN a",
+    "SEARCH b USING INDEX calls_created (created_date<?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR GROUP BY"
+   ],
+   "sql": "SELECT a.unique_key, count(b.unique_key) FROM (SELECT * FROM calls ORDER BY created_date DESC LIMIT 50) a LEFT JOIN calls b ON b.latitude = a.latitude AND b.longitude = a.longitude AND b.created_date < a.created_date GROUP BY a.unique_key",
+   "same_plan_at_top": true
+  },
+  {
+   "query": "rank of each call in its board",
+   "growth": "grows with the square of the table",
+   "sure": true,
+   "notes": [
+    "stopped at 8,000 rows after 1.5 s",
+    "already over the limit in the small sizes"
+   ],
+   "forecast_ms": 144253934.82,
+   "range_ms": [
+    110369649.02,
+    332046329.26
+   ],
+   "real_ms": null,
+   "real_over_ms": 40000.0,
+   "forecast_cliff": 4000,
+   "forecast_cliff_range": [
+    4000,
+    4000
+   ],
+   "real_cliff": 2294,
+   "slices": [
+    [
+     1000,
+     36.256,
+     3025000,
+     true
+    ],
+    [
+     2000,
+     140.689,
+     12069000,
+     true
+    ],
+    [
+     4000,
+     831.183,
+     48205000,
+     true
+    ],
+    [
+     8000,
+     1500.0,
+     58403000,
+     false
+    ]
+   ],
+   "large": [],
+   "curve": [
+    [
+     4000,
+     577.788
+    ],
+    [
+     5182,
+     969.417
+    ],
+    [
+     6714,
+     1626.957
+    ],
+    [
+     8698,
+     2730.066
+    ],
+    [
+     11269,
+     4581.883
+    ],
+    [
+     14600,
+     7690.097
+    ],
+    [
+     18915,
+     12906.318
+    ],
+    [
+     24505,
+     21660.626
+    ],
+    [
+     31748,
+     36355.711
+    ],
+    [
+     41131,
+     61018.524
+    ],
+    [
+     53288,
+     102416.299
+    ],
+    [
+     69038,
+     171900.312
+    ],
+    [
+     89443,
+     288526.214
+    ],
+    [
+     115878,
+     484271.155
+    ],
+    [
+     150127,
+     812829.852
+    ],
+    [
+     194498,
+     1364296.521
+    ],
+    [
+     251984,
+     2289927.277
+    ],
+    [
+     326460,
+     3843559.442
+    ],
+    [
+     422949,
+     6451311.706
+    ],
+    [
+     547955,
+     10828306.809
+    ],
+    [
+     709907,
+     18174928.509
+    ],
+    [
+     919727,
+     30506116.01
+    ],
+    [
+     1191560,
+     51203576.738
+    ],
+    [
+     1543736,
+     85943707.642
+    ],
+    [
+     2000000,
+     144253934.821
+    ]
+   ],
+   "plan": [
+    "SCAN a",
+    "CORRELATED SCALAR SUBQUERY 1",
+    "SEARCH b USING INTEGER PRIMARY KEY (rowid<?)"
+   ],
+   "sql": "SELECT count(*) FROM calls a WHERE (SELECT count(*) FROM calls b WHERE b.community_board = a.community_board AND b.unique_key < a.unique_key) = 5",
+   "same_plan_at_top": null
+  },
+  {
+   "query": "same complaint again within a day",
+   "growth": "grows with the square of the table",
+   "sure": false,
+   "notes": [
+    "stopped at 4,000 rows after 1.5 s",
+    "fewer than three sizes ran on the current plan",
+    "already over the limit in the small sizes"
+   ],
+   "forecast_ms": 412592194.07,
+   "range_ms": [
+    209704394.99,
+    660147510.52
+   ],
+   "real_ms": null,
+   "real_over_ms": 40000.0,
+   "forecast_cliff": 2000,
+   "forecast_cliff_range": [
+    2000,
+    2000
+   ],
+   "real_cliff": 1411,
+   "slices": [
+    [
+     1000,
+     94.573,
+     3378600,
+     true
+    ],
+    [
+     2000,
+     427.107,
+     13069800,
+     true
+    ],
+    [
+     4000,
+     1500.0,
+     28794000,
+     false
+    ]
+   ],
+   "large": [],
+   "curve": [
+    [
+     2000,
+     427.107
+    ],
+    [
+     2667,
+     753.029
+    ],
+    [
+     3557,
+     1330.849
+    ],
+    [
+     4743,
+     2354.797
+    ],
+    [
+     6325,
+     4172.305
+    ],
+    [
+     8434,
+     7398.174
+    ],
+    [
+     11247,
+     13128.958
+    ],
+    [
+     14998,
+     23310.259
+    ],
+    [
+     20000,
+     41403.057
+    ],
+    [
+     26670,
+     73559.223
+    ],
+    [
+     35566,
+     130729.905
+    ],
+    [
+     47427,
+     232349.367
+    ],
+    [
+     63246,
+     413042.946
+    ],
+    [
+     84339,
+     734285.818
+    ],
+    [
+     112468,
+     1305496.01
+    ],
+    [
+     149979,
+     2321189.127
+    ],
+    [
+     200000,
+     4127229.554
+    ],
+    [
+     266704,
+     7338705.385
+    ],
+    [
+     355656,
+     13049443.659
+    ],
+    [
+     474275,
+     23204417.797
+    ],
+    [
+     632456,
+     41262422.047
+    ],
+    [
+     843393,
+     73373962.329
+    ],
+    [
+     1124683,
+     130476764.719
+    ],
+    [
+     1499788,
+     232020236.608
+    ],
+    [
+     2000000,
+     412592194.072
+    ]
+   ],
+   "plan": [
+    "SCAN a",
+    "CORRELATED SCALAR SUBQUERY 1",
+    "SEARCH b USING INDEX calls_created (created_date>? AND created_date<?)"
+   ],
+   "sql": "SELECT count(*) FROM calls a WHERE EXISTS (SELECT 1 FROM calls b WHERE b.created_date > a.created_date AND b.created_date < datetime(a.created_date, '+1 day') AND b.latitude = a.latitude AND b.complaint_type = a.complaint_type)",
+   "same_plan_at_top": null
+  },
+  {
+   "query": "pairs of agencies at one lot",
+   "growth": "grows with the square of the table",
+   "sure": false,
+   "notes": [
+    "stopped at 128,000 rows after 1.5 s",
+    "the two ways of fitting disagree",
+    "already over the limit in the small sizes"
+   ],
+   "forecast_ms": 187770.43,
+   "range_ms": [
+    42240.22,
+    510389.02
+   ],
+   "real_ms": null,
+   "real_over_ms": 40000.0,
+   "forecast_cliff": 64000,
+   "forecast_cliff_range": [
+    64000,
+    64000
+   ],
+   "real_cliff": 49766,
+   "slices": [
+    [
+     1000,
+     0.736,
+     18200,
+     true
+    ],
+    [
+     2000,
+     1.509,
+     37800,
+     true
+    ],
+    [
+     4000,
+     3.335,
+     73200,
+     true
+    ],
+    [
+     8000,
+     7.854,
+     155400,
+     true
+    ],
+    [
+     16000,
+     20.155,
+     333000,
+     true
+    ],
+    [
+     32000,
+     72.723,
+     1024800,
+     true
+    ],
+    [
+     64000,
+     355.881,
+     2952000,
+     true
+    ],
+    [
+     128000,
+     1500.0,
+     4960800,
+     false
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     6885.861,
+     true
+    ],
+    [
+     512000,
+     19669.128,
+     true
+    ],
+    [
+     1000000,
+     40000.0,
+     false
+    ]
+   ],
+   "curve": [
+    [
+     64000,
+     210.537
+    ],
+    [
+     73870,
+     272.219
+    ],
+    [
+     85261,
+     353.378
+    ],
+    [
+     98409,
+     460.461
+    ],
+    [
+     113585,
+     602.087
+    ],
+    [
+     131101,
+     789.788
+    ],
+    [
+     151319,
+     1039.043
+    ],
+    [
+     174654,
+     1370.571
+    ],
+    [
+     201587,
+     1812.187
+    ],
+    [
+     232674,
+     2401.241
+    ],
+    [
+     268556,
+     3187.858
+    ],
+    [
+     309970,
+     4239.278
+    ],
+    [
+     357771,
+     5645.912
+    ],
+    [
+     412943,
+     7529.129
+    ],
+    [
+     476624,
+     10052.069
+    ],
+    [
+     550125,
+     13433.833
+    ],
+    [
+     634960,
+     17968.864
+    ],
+    [
+     732879,
+     24053.001
+    ],
+    [
+     845897,
+     32217.902
+    ],
+    [
+     976344,
+     43178.377
+    ],
+    [
+     1126908,
+     57895.021
+    ],
+    [
+     1300690,
+     77658.668
+    ],
+    [
+     1501271,
+     104204.317
+    ],
+    [
+     1732785,
+     139863.836
+    ],
+    [
+     2000000,
+     187770.433
+    ]
+   ],
+   "plan": [
+    "SCAN a USING INDEX calls_agency_status",
+    "SEARCH b USING INDEX calls_bbl (bbl=?)",
+    "USE TEMP B-TREE FOR GROUP BY"
+   ],
+   "sql": "SELECT a.agency, b.agency, count(*) FROM calls a JOIN calls b ON a.bbl = b.bbl AND a.agency < b.agency WHERE a.bbl <> '' GROUP BY 1, 2",
+   "same_plan_at_top": null
+  },
+  {
+   "query": "descriptors used by only one agency",
+   "growth": "grows with the table",
+   "sure": true,
+   "notes": [],
+   "forecast_ms": 1015.71,
+   "range_ms": [
+    634.36,
+    1849.23
+   ],
+   "real_ms": 1183.117,
+   "real_over_ms": null,
+   "forecast_cliff": 439665,
+   "forecast_cliff_range": [
+    252246,
+    673990
+   ],
+   "real_cliff": 428633,
+   "slices": [
+    [
+     1000,
+     0.275,
+     15200,
+     true
+    ],
+    [
+     2000,
+     0.568,
+     30600,
+     true
+    ],
+    [
+     4000,
+     1.17,
+     60400,
+     true
+    ],
+    [
+     8000,
+     2.725,
+     118400,
+     true
+    ],
+    [
+     16000,
+     5.267,
+     232400,
+     true
+    ],
+    [
+     32000,
+     10.735,
+     457600,
+     true
+    ],
+    [
+     64000,
+     25.924,
+     907000,
+     true
+    ],
+    [
+     128000,
+     58.68,
+     1804200,
+     true
+    ]
+   ],
+   "large": [
+    [
+     256000,
+     128.184,
+     true
+    ],
+    [
+     512000,
+     233.156,
+     true
+    ],
+    [
+     1000000,
+     536.122,
+     true
+    ],
+    [
+     2000000,
+     1183.117,
+     true
+    ]
+   ],
+   "curve": [
+    [
+     128000,
+     52.719
+    ],
+    [
+     143533,
+     59.688
+    ],
+    [
+     160951,
+     67.573
+    ],
+    [
+     180483,
+     76.494
+    ],
+    [
+     202386,
+     86.584
+    ],
+    [
+     226946,
+     97.998
+    ],
+    [
+     254487,
+     110.907
+    ],
+    [
+     285369,
+     125.506
+    ],
+    [
+     320000,
+     142.016
+    ],
+    [
+     358833,
+     160.684
+    ],
+    [
+     402379,
+     181.793
+    ],
+    [
+     451209,
+     205.66
+    ],
+    [
+     505964,
+     232.641
+    ],
+    [
+     567365,
+     263.144
+    ],
+    [
+     636217,
+     297.624
+    ],
+    [
+     713424,
+     336.598
+    ],
+    [
+     800000,
+     380.648
+    ],
+    [
+     897083,
+     430.434
+    ],
+    [
+     1005947,
+     486.697
+    ],
+    [
+     1128022,
+     550.277
+    ],
+    [
+     1264911,
+     622.122
+    ],
+    [
+     1418412,
+     703.301
+    ],
+    [
+     1590541,
+     795.021
+    ],
+    [
+     1783559,
+     898.646
+    ],
+    [
+     2000000,
+     1015.713
+    ]
+   ],
+   "plan": [
+    "SCAN calls",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "USE TEMP B-TREE FOR count(DISTINCT)"
+   ],
+   "sql": "SELECT descriptor FROM calls GROUP BY descriptor HAVING count(DISTINCT agency) = 1",
+   "same_plan_at_top": true,
+   "times_off": {
+    "plancliff": 1.16,
+    "in proportion to rows": 1.29,
+    "power law on timings": 1.06,
+    "same as now": 20.16
+   }
+  }
+ ],
+ "cliff_error": {
+  "plancliff": {
+   "typical": 0.049,
+   "worst": 0.158,
+   "count": 7
+  },
+  "in proportion to rows": {
+   "typical": 0.042,
+   "worst": 0.167,
+   "count": 7
+  },
+  "power law on timings": {
+   "typical": 0.043,
+   "worst": 0.226,
+   "count": 7
+  }
+ }
+}
