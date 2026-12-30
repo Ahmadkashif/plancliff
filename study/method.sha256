@@ -1,0 +1,3 @@
+493e28fadc6b203eb008da89bf71ef31212d01693325e37d89207c16d57b61e8  method when the first query set was scored
+dbf05ee183e4afbbc5d4601569a0ec109cb5bb0d9526088625a4f5e098798b65  method when the final query set was first run
+5ebe738cda102d48092a9ba78f0297e794f044d6552b9294c8db7a7dcd222303  after also refusing VACUUM, forecasts not touched
